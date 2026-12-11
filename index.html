@@ -533,6 +533,73 @@
               </select>
             </div>
           </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-800">Seguridad NFPA 704 y Peligrosidad</span>
+              <div id="movNewNfpaPreview" class="w-11 h-11 shrink-0"></div>
+            </div>
+            <div>
+              <label for="movNewHazard" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1">Categoría de Peligrosidad</label>
+              <select id="movNewHazard" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="No peligroso">No peligroso</option>
+                <option value="Inflamable">Inflamable</option>
+                <option value="Corrosivo">Corrosivo</option>
+                <option value="Tóxico">Tóxico</option>
+                <option value="Reactivo">Reactivo</option>
+                <option value="Explosivo">Explosivo</option>
+                <option value="Comburente / Oxidante">Comburente / Oxidante</option>
+                <option value="Infeccioso / Biológico">Infeccioso / Biológico</option>
+                <option value="Ecotóxico / Peligro ambiental">Ecotóxico / Peligro ambiental</option>
+                <option value="Peligroso (Varios)">Peligroso (Varios)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="movNewNfpaH" class="block text-[11px] font-bold text-blue-700 uppercase tracking-wide mb-1">Salud (Azul)</label>
+                <select id="movNewNfpaH" class="w-full px-2.5 py-2 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="0">0 · Sin riesgo</option>
+                  <option value="1">1 · Poco peligroso</option>
+                  <option value="2">2 · Peligroso</option>
+                  <option value="3">3 · Muy peligroso</option>
+                  <option value="4">4 · Mortal</option>
+                </select>
+              </div>
+              <div>
+                <label for="movNewNfpaF" class="block text-[11px] font-bold text-red-700 uppercase tracking-wide mb-1">Inflamabilidad (Rojo)</label>
+                <select id="movNewNfpaF" class="w-full px-2.5 py-2 text-xs border border-red-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-red-500">
+                  <option value="0">0 · No arde</option>
+                  <option value="1">1 · Sobre 93 °C</option>
+                  <option value="2">2 · Debajo de 93 °C</option>
+                  <option value="3">3 · Debajo de 37 °C</option>
+                  <option value="4">4 · Debajo de 25 °C</option>
+                </select>
+              </div>
+              <div>
+                <label for="movNewNfpaI" class="block text-[11px] font-bold text-amber-700 uppercase tracking-wide mb-1">Inestabilidad (Amarillo)</label>
+                <select id="movNewNfpaI" class="w-full px-2.5 py-2 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="0">0 · Estable</option>
+                  <option value="1">1 · Inestable al calor</option>
+                  <option value="2">2 · Cambio violento</option>
+                  <option value="3">3 · Detona golpe/calor</option>
+                  <option value="4">4 · Detona fácilmente</option>
+                </select>
+              </div>
+              <div>
+                <label for="movNewNfpaS" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-1">Riesgo Específico (Blanco)</label>
+                <select id="movNewNfpaS" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  <option value="">Ninguno</option>
+                  <option value="OX">OX · Oxidante</option>
+                  <option value="W">W̶ · Reactivo con agua</option>
+                  <option value="SA">SA · Asfixiante simple</option>
+                  <option value="COR">COR · Corrosivo</option>
+                  <option value="ACID">ACID · Ácido</option>
+                  <option value="ALK">ALK · Álcali</option>
+                  <option value="BIO">BIO · Biológico</option>
+                  <option value="RAD">RAD · Radiactivo</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- VISTA SALIDA (selecciona o escanea lote existente) -->
@@ -801,6 +868,17 @@
           </div>
         </div>
 
+        <div id="pfNfpaCard" class="hidden rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Seguridad NFPA 704</span>
+            <span id="pfHazardBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border">No peligroso</span>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div id="pfNfpaDiamond" class="w-24 h-24 shrink-0"></div>
+            <div id="pfNfpaLegend" class="flex-1 space-y-1 text-xs"></div>
+          </div>
+        </div>
+
         <div class="rounded-xl bg-slate-50 border border-slate-200 divide-y divide-slate-200 text-sm">
           <div class="p-3 flex items-center justify-between gap-3">
             <span id="pfRow1Label" class="text-xs font-semibold text-slate-500 uppercase">Ubicación</span>
@@ -1064,6 +1142,73 @@
           <span class="font-medium text-sky-800">Peso calculado por tarima</span>
           <strong id="recQrKgPerTarimaVal" class="font-bold text-sky-900">0 kg / tarima</strong>
         </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-800">Seguridad NFPA 704 y Peligrosidad</span>
+              <div id="recQrNfpaPreview" class="w-11 h-11 shrink-0"></div>
+            </div>
+            <div>
+              <label for="recQrHazard" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1">Categoría de Peligrosidad</label>
+              <select id="recQrHazard" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="No peligroso">No peligroso</option>
+                <option value="Inflamable">Inflamable</option>
+                <option value="Corrosivo">Corrosivo</option>
+                <option value="Tóxico">Tóxico</option>
+                <option value="Reactivo">Reactivo</option>
+                <option value="Explosivo">Explosivo</option>
+                <option value="Comburente / Oxidante">Comburente / Oxidante</option>
+                <option value="Infeccioso / Biológico">Infeccioso / Biológico</option>
+                <option value="Ecotóxico / Peligro ambiental">Ecotóxico / Peligro ambiental</option>
+                <option value="Peligroso (Varios)">Peligroso (Varios)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="recQrNfpaH" class="block text-[11px] font-bold text-blue-700 uppercase tracking-wide mb-1">Salud (Azul)</label>
+                <select id="recQrNfpaH" class="w-full px-2.5 py-2 text-xs border border-blue-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="0">0 · Sin riesgo</option>
+                  <option value="1">1 · Poco peligroso</option>
+                  <option value="2">2 · Peligroso</option>
+                  <option value="3">3 · Muy peligroso</option>
+                  <option value="4">4 · Mortal</option>
+                </select>
+              </div>
+              <div>
+                <label for="recQrNfpaF" class="block text-[11px] font-bold text-red-700 uppercase tracking-wide mb-1">Inflamabilidad (Rojo)</label>
+                <select id="recQrNfpaF" class="w-full px-2.5 py-2 text-xs border border-red-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-red-500">
+                  <option value="0">0 · No arde</option>
+                  <option value="1">1 · Sobre 93 °C</option>
+                  <option value="2">2 · Debajo de 93 °C</option>
+                  <option value="3">3 · Debajo de 37 °C</option>
+                  <option value="4">4 · Debajo de 25 °C</option>
+                </select>
+              </div>
+              <div>
+                <label for="recQrNfpaI" class="block text-[11px] font-bold text-amber-700 uppercase tracking-wide mb-1">Inestabilidad (Amarillo)</label>
+                <select id="recQrNfpaI" class="w-full px-2.5 py-2 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="0">0 · Estable</option>
+                  <option value="1">1 · Inestable al calor</option>
+                  <option value="2">2 · Cambio violento</option>
+                  <option value="3">3 · Detona golpe/calor</option>
+                  <option value="4">4 · Detona fácilmente</option>
+                </select>
+              </div>
+              <div>
+                <label for="recQrNfpaS" class="block text-[11px] font-bold text-slate-700 uppercase tracking-wide mb-1">Riesgo Específico (Blanco)</label>
+                <select id="recQrNfpaS" class="w-full px-2.5 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-slate-500">
+                  <option value="">Ninguno</option>
+                  <option value="OX">OX · Oxidante</option>
+                  <option value="W">W̶ · Reactivo con agua</option>
+                  <option value="SA">SA · Asfixiante simple</option>
+                  <option value="COR">COR · Corrosivo</option>
+                  <option value="ACID">ACID · Ácido</option>
+                  <option value="ALK">ALK · Álcali</option>
+                  <option value="BIO">BIO · Biológico</option>
+                  <option value="RAD">RAD · Radiactivo</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -1879,6 +2024,80 @@
       return DEFAULT_PUBLIC_BASE_URL;
     }
 
+    const NFPA_HEALTH_LABELS = {
+      '0': 'Sin riesgo',
+      '1': 'Poco peligroso',
+      '2': 'Peligroso',
+      '3': 'Muy peligroso',
+      '4': 'Mortal'
+    };
+    const NFPA_FLAM_LABELS = {
+      '0': 'No arde',
+      '1': 'Sobre 93 °C',
+      '2': 'Debajo de 93 °C',
+      '3': 'Debajo de 37 °C',
+      '4': 'Debajo de 25 °C'
+    };
+    const NFPA_INSTAB_LABELS = {
+      '0': 'Estable',
+      '1': 'Inestable al calor',
+      '2': 'Cambio violento',
+      '3': 'Detona golpe/calor',
+      '4': 'Detona fácilmente'
+    };
+    const NFPA_SPECIAL_LABELS = {
+      '': 'Ninguno',
+      'OX': 'Oxidante',
+      'W': 'Reactivo con agua',
+      'SA': 'Asfixiante simple',
+      'COR': 'Corrosivo',
+      'ACID': 'Ácido',
+      'ALK': 'Álcali',
+      'BIO': 'Biológico',
+      'RAD': 'Radiactivo'
+    };
+
+    function hazardBadgeClass(cat) {
+      const c = String(cat || 'No peligroso');
+      if (c === 'No peligroso') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (c.includes('Inflamable') || c.includes('Explosivo')) return 'bg-red-50 text-red-800 border-red-200';
+      if (c.includes('Corrosivo') || c.includes('Reactivo') || c.includes('Comburente')) return 'bg-amber-50 text-amber-900 border-amber-300';
+      if (c.includes('Tóxico') || c.includes('Infeccioso')) return 'bg-purple-50 text-purple-800 border-purple-200';
+      if (c.includes('Ecotóxico')) return 'bg-teal-50 text-teal-800 border-teal-200';
+      return 'bg-rose-50 text-rose-800 border-rose-200';
+    }
+
+    function renderNfpaDiamondSvg(h, f, i, s) {
+      const hVal = ['0','1','2','3','4'].includes(String(h)) ? String(h) : '0';
+      const fVal = ['0','1','2','3','4'].includes(String(f)) ? String(f) : '0';
+      const iVal = ['0','1','2','3','4'].includes(String(i)) ? String(i) : '0';
+      const sVal = String(s || '').trim().toUpperCase();
+      const sFont = sVal.length >= 4 ? '11' : (sVal.length === 3 ? '13' : '16');
+      const specialMarkup = sVal === 'W'
+        ? `<text x="60" y="96" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="#0f172a">W</text><line x1="49" y1="90" x2="71" y2="90" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>`
+        : (sVal ? `<text x="60" y="95" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="${sFont}" font-weight="800" fill="#0f172a">${escapeHtml(sVal)}</text>` : '');
+      return `<svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" role="img" aria-label="Rombo NFPA 704">
+        <polygon points="60,4 88,32 60,60 32,32" fill="#dc2626" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="32,32 60,60 32,88 4,60" fill="#2563eb" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="88,32 116,60 88,88 60,60" fill="#facc15" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="60,60 88,88 60,116 32,88" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+        <text x="60" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${fVal}</text>
+        <text x="32" y="68" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#ffffff">${hVal}</text>
+        <text x="88" y="68" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#0f172a">${iVal}</text>
+        ${specialMarkup}
+      </svg>`;
+    }
+
+    function updateNfpaMiniPreview(prefix) {
+      const box = document.getElementById(prefix + 'NfpaPreview');
+      if (!box) return;
+      const h = (document.getElementById(prefix + 'NfpaH') || {}).value || '0';
+      const f = (document.getElementById(prefix + 'NfpaF') || {}).value || '0';
+      const i = (document.getElementById(prefix + 'NfpaI') || {}).value || '0';
+      const s = (document.getElementById(prefix + 'NfpaS') || {}).value || '';
+      box.innerHTML = renderNfpaDiamondSvg(h, f, i, s);
+    }
+
     function buildMaterialQrPayload(mat) {
       const stats = computeMaterialStats(mat);
       const gen = state.generators.find(g => g.id === mat.generatorId);
@@ -1910,7 +2129,12 @@
           baja: mat.retiredDate || (mat.retiredAt ? mat.retiredAt.slice(0, 10) : ''),
           bld: formatMaterialBlendingSummary(mat),
           by: getMaterialCreatedBy(mat),
-          rby: getMaterialRetiredBy(mat)
+          rby: getMaterialRetiredBy(mat),
+          haz: mat.hazardCategory || 'No peligroso',
+          nh: String(mat.nfpaHealth != null ? mat.nfpaHealth : '0'),
+          nf: String(mat.nfpaFlammability != null ? mat.nfpaFlammability : '0'),
+          ni: String(mat.nfpaInstability != null ? mat.nfpaInstability : '0'),
+          ns: mat.nfpaSpecial || ''
         });
         return `${base}?${params.toString()}`;
       }
@@ -1978,8 +2202,10 @@
       const row6Wrap = document.getElementById('pfRow6Wrap');
       const row7Wrap = document.getElementById('pfRow7Wrap');
 
+      const nfpaCard = document.getElementById('pfNfpaCard');
       if (isGen) {
         metricsGrid.classList.add('hidden');
+        if (nfpaCard) nfpaCard.classList.add('hidden');
         row4Wrap.classList.add('hidden');
         row5Wrap.classList.add('hidden');
         row6Wrap.classList.add('hidden');
@@ -1997,6 +2223,31 @@
         }
       } else {
         metricsGrid.classList.remove('hidden');
+        const liveMatNfpa = data.id ? state.materials.find(m => m.id === data.id) : null;
+        const hazCat = data.hazardCategory || (liveMatNfpa && liveMatNfpa.hazardCategory) || 'No peligroso';
+        const nH = String(data.nfpaHealth != null ? data.nfpaHealth : (liveMatNfpa && liveMatNfpa.nfpaHealth != null ? liveMatNfpa.nfpaHealth : '0'));
+        const nF = String(data.nfpaFlammability != null ? data.nfpaFlammability : (liveMatNfpa && liveMatNfpa.nfpaFlammability != null ? liveMatNfpa.nfpaFlammability : '0'));
+        const nI = String(data.nfpaInstability != null ? data.nfpaInstability : (liveMatNfpa && liveMatNfpa.nfpaInstability != null ? liveMatNfpa.nfpaInstability : '0'));
+        const nS = String(data.nfpaSpecial != null ? data.nfpaSpecial : (liveMatNfpa && liveMatNfpa.nfpaSpecial ? liveMatNfpa.nfpaSpecial : '')).trim().toUpperCase();
+        if (nfpaCard) {
+          nfpaCard.classList.remove('hidden');
+          const hazBadge = document.getElementById('pfHazardBadge');
+          if (hazBadge) {
+            hazBadge.textContent = hazCat;
+            hazBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${hazardBadgeClass(hazCat)}`;
+          }
+          const diaEl = document.getElementById('pfNfpaDiamond');
+          if (diaEl) diaEl.innerHTML = renderNfpaDiamondSvg(nH, nF, nI, nS);
+          const legEl = document.getElementById('pfNfpaLegend');
+          if (legEl) {
+            legEl.innerHTML = `
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 shrink-0"></span><span class="text-slate-500">Salud:</span><strong class="text-slate-900">${escapeHtml(nH)} · ${escapeHtml(NFPA_HEALTH_LABELS[nH] || 'Sin riesgo')}</strong></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-600 shrink-0"></span><span class="text-slate-500">Inflam.:</span><strong class="text-slate-900">${escapeHtml(nF)} · ${escapeHtml(NFPA_FLAM_LABELS[nF] || 'No arde')}</strong></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-400 border border-amber-500 shrink-0"></span><span class="text-slate-500">Inestab.:</span><strong class="text-slate-900">${escapeHtml(nI)} · ${escapeHtml(NFPA_INSTAB_LABELS[nI] || 'Estable')}</strong></div>
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-white border border-slate-500 shrink-0"></span><span class="text-slate-500">Espec.:</span><strong class="text-slate-900">${nS ? escapeHtml(nS + ' · ' + (NFPA_SPECIAL_LABELS[nS] || nS)) : 'Ninguno'}</strong></div>
+            `;
+          }
+        }
         row3Wrap.classList.remove('hidden');
         row3Wrap.querySelector('span').textContent = 'Fecha de Ingreso';
         document.getElementById('pfRow1Label').textContent = 'Ubicación';
@@ -2168,7 +2419,12 @@
               retiredDate: params.get('baja') || '',
               blending: params.get('bld') || '',
               createdBy: params.get('by') || '',
-              retiredBy: params.get('rby') || ''
+              retiredBy: params.get('rby') || '',
+              hazardCategory: params.get('haz') || 'No peligroso',
+              nfpaHealth: params.get('nh') || '0',
+              nfpaFlammability: params.get('nf') || '0',
+              nfpaInstability: params.get('ni') || '0',
+              nfpaSpecial: params.get('ns') || ''
             });
           }
         } else if (params.get('genCard') === '1' && params.get('id')) {
@@ -2433,6 +2689,12 @@
       setMovementType(type || 'Entrada');
       document.getElementById('movQuantity').value = '';
       document.getElementById('movWeight').value = '';
+      if (document.getElementById('movNewHazard')) document.getElementById('movNewHazard').value = 'No peligroso';
+      if (document.getElementById('movNewNfpaH')) document.getElementById('movNewNfpaH').value = '0';
+      if (document.getElementById('movNewNfpaF')) document.getElementById('movNewNfpaF').value = '0';
+      if (document.getElementById('movNewNfpaI')) document.getElementById('movNewNfpaI').value = '0';
+      if (document.getElementById('movNewNfpaS')) document.getElementById('movNewNfpaS').value = '';
+      updateNfpaMiniPreview('movNew');
       const kptWrapInit = document.getElementById('movKgPerTarimaWrap');
       if (kptWrapInit) kptWrapInit.classList.add('hidden');
       const select = document.getElementById('movMaterialId');
@@ -3623,7 +3885,12 @@
             retiredDate: '',
             retiredBy: '',
             blending: '',
-            retired: false
+            retired: false,
+            hazardCategory: (document.getElementById('movNewHazard') || {}).value || 'No peligroso',
+            nfpaHealth: (document.getElementById('movNewNfpaH') || {}).value || '0',
+            nfpaFlammability: (document.getElementById('movNewNfpaF') || {}).value || '0',
+            nfpaInstability: (document.getElementById('movNewNfpaI') || {}).value || '0',
+            nfpaSpecial: (document.getElementById('movNewNfpaS') || {}).value || ''
           };
           state.materials.push(createdOrUpdatedMat);
           recordIssuedMaterialId(newGen, newId);
@@ -4415,6 +4682,11 @@
           document.getElementById('recQrQty').value = stats.totalInTar > 0 ? String(stats.totalInTar) : '';
           document.getElementById('recQrWeight').value = stats.totalInKg > 0 ? formatWeightDot(stats.totalInKg) : '';
           document.getElementById('recQrNotes').value = firstIn ? (firstIn.notes || '') : '';
+          document.getElementById('recQrHazard').value = mat.hazardCategory || 'No peligroso';
+          document.getElementById('recQrNfpaH').value = mat.nfpaHealth != null ? String(mat.nfpaHealth) : '0';
+          document.getElementById('recQrNfpaF').value = mat.nfpaFlammability != null ? String(mat.nfpaFlammability) : '0';
+          document.getElementById('recQrNfpaI').value = mat.nfpaInstability != null ? String(mat.nfpaInstability) : '0';
+          document.getElementById('recQrNfpaS').value = mat.nfpaSpecial || '';
         } else {
           document.getElementById('recQrDate').value = todayDateStr();
           document.getElementById('recQrCat').value = 'ISW';
@@ -4423,7 +4695,13 @@
           document.getElementById('recQrQty').value = '';
           document.getElementById('recQrWeight').value = '';
           document.getElementById('recQrNotes').value = '';
+          document.getElementById('recQrHazard').value = 'No peligroso';
+          document.getElementById('recQrNfpaH').value = '0';
+          document.getElementById('recQrNfpaF').value = '0';
+          document.getElementById('recQrNfpaI').value = '0';
+          document.getElementById('recQrNfpaS').value = '';
         }
+        updateNfpaMiniPreview('recQr');
         document.getElementById('recQrUser').value = currentActorName();
         updateRecQrKgPerTarima();
         document.getElementById('modalReceiveQr').classList.remove('hidden');
@@ -4450,6 +4728,13 @@
       document.getElementById('filterQrStatus').addEventListener('change', renderQrLabels);
       document.getElementById('recQrQty').addEventListener('input', updateRecQrKgPerTarima);
       document.getElementById('recQrWeight').addEventListener('input', updateRecQrKgPerTarima);
+      ['movNew', 'recQr'].forEach(pref => {
+        ['NfpaH', 'NfpaF', 'NfpaI', 'NfpaS'].forEach(suf => {
+          const el = document.getElementById(pref + suf);
+          if (el) el.addEventListener('change', () => updateNfpaMiniPreview(pref));
+        });
+        updateNfpaMiniPreview(pref);
+      });
 
       document.getElementById('genQrBatchForm').addEventListener('submit', e => {
         e.preventDefault();
@@ -4527,6 +4812,11 @@
         mat.entryDate = recDate;
         mat.entryDateTime = recDateTime;
         mat.pendingReception = false;
+        mat.hazardCategory = (document.getElementById('recQrHazard') || {}).value || 'No peligroso';
+        mat.nfpaHealth = (document.getElementById('recQrNfpaH') || {}).value || '0';
+        mat.nfpaFlammability = (document.getElementById('recQrNfpaF') || {}).value || '0';
+        mat.nfpaInstability = (document.getElementById('recQrNfpaI') || {}).value || '0';
+        mat.nfpaSpecial = (document.getElementById('recQrNfpaS') || {}).value || '';
 
         if (mode === 'edit') {
           mat.updatedBy = actor;
