@@ -1133,8 +1133,8 @@
     let state = loadState();
     let activeUser = loadActiveSession();
     let activeTab = 'inventario';
-    const DEFAULT_PUBLIC_BASE_URL = 'https://sage-kelpie-965367.netlify.app/';
-    const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyxHIBjaWSix-mQwYPmWWcwkILQTlWSv2QiV2NMTXFFE47xDXUu1JUGftPc_uBslVP-Cw/exec';
+    const DEFAULT_PUBLIC_BASE_URL = 'https://miguelalonzo13.github.io/Geo-inv/';
+    const DEFAULT_CLOUD_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzjfhcgVvEPNnbEYXpAfgluN7Gb9nqkaf1bLAONRH6lmm-ByAw9_VuHRHM-UfD8mfIwkw/exec';
     let cloudSyncTimer = null;
     let isSyncingCloud = false;
     let currentQrPreviewId = '';
@@ -1869,6 +1869,13 @@
     }
 
     function getPublicBaseUrl() {
+      try {
+        const loc = window.location;
+        if (loc && loc.protocol === 'https:' && loc.hostname && !['localhost', '127.0.0.1'].includes(loc.hostname) && !loc.hostname.endsWith('usercontent.goog')) {
+          const cleanPath = (loc.pathname || '/').replace(/index\.html$/i, '');
+          return `${loc.origin}${cleanPath.endsWith('/') ? cleanPath : cleanPath + '/'}`;
+        }
+      } catch (e) {}
       return DEFAULT_PUBLIC_BASE_URL;
     }
 
